@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REAMS Rajasthan</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { font: 16px system-ui, sans-serif; color: #111827; }
+    .toolbar { box-sizing: border-box; min-height: 48px; padding: 12px 16px; background: #f3f4f6; }
+    .viewer { display: block; width: 100%; height: calc(100% - 48px); border: 0; }
+    .notice { max-width: 560px; margin: 64px auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .notice h1 { margin-top: 0; font-size: 1.4rem; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">Viewing bablu vaishnav.pdf — <a href="bablu%20vaishnav.pdf" download>Download PDF</a></div>
+  <div id="content">
+    <object class="viewer" data="bablu%20vaishnav.pdf" type="application/pdf">
+      <p style="padding:16px">PDF preview is not supported in this browser. <a href="bablu%20vaishnav.pdf">Open or download the PDF</a>.</p>
+    </object>
+  </div>
+  <script>
+    // If the PDF hasn't been uploaded yet, show a clear message instead of a broken viewer.
+    fetch('bablu%20vaishnav.pdf', { method: 'HEAD' }).then(function (res) {
+      var type = res.headers.get('content-type') || '';
+      if (!res.ok || type.indexOf('pdf') === -1) {
+        document.querySelector('.toolbar').style.display = 'none';
+        document.getElementById('content').innerHTML =
+          '<div class="notice"><h1>Document not available yet</h1>' +
+          '<p>The file <strong>bablu vaishnav.pdf</strong> has not been uploaded to this site.</p></div>';
+      }
+    }).catch(function () {});
+  </script>
+</body>
+</html>
